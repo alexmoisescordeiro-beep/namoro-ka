@@ -1,0 +1,243 @@
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Feliz 1 Mês ❤️</title>
+<style>
+  :root{
+    --bg1:#ff9aa2; --bg2:#ffdde1; --accent:#ff4b6e; --glass: rgba(255,255,255,0.12);
+    --card-w:900px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial}
+  body{
+    background: radial-gradient(1000px 600px at 10% 20%, rgba(255,255,255,0.08), transparent), linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex;align-items:center;justify-content:center;padding:30px;color:#111;
+  }
+  .wrap{
+    width:100%;max-width:var(--card-w);background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.18);backdrop-filter: blur(6px);position:relative;overflow:hidden;
+  }
+  header{display:flex;align-items:center;gap:20px}
+  .logo{
+    width:84px;height:84px;border-radius:18px;background:linear-gradient(135deg,#fff0f4, #fff0f0);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 20px rgba(255,75,110,0.12) inset
+  }
+  h1{margin:0;font-size:2.4rem;color:var(--accent);letter-spacing:0.4px}
+  .subtitle{margin:6px 0 0 0;font-size:0.95rem;color:#2d1f2f9b}/* Layout */ .grid{display:grid;grid-template-columns: 1fr 420px;gap:26px;margin-top:18px} @media (max-width:1050px){.grid{grid-template-columns:1fr}}
+
+/* Main card */ .panel{background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));padding:26px;border-radius:14px;position:relative;overflow:hidden} .panel h2{margin-top:0;color:#ff2f6b} .typing{ font-size:1.05rem;line-height:1.6;color:#230b1b;min-height:120px;margin-bottom:12px;white-space:pre-wrap }
+
+/* Animated heart shower */ .hearts {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2} .hearts i{position:absolute;font-size:20px;opacity:0.9;transform-origin:center;animation:fall linear infinite} @keyframes fall{from{transform:translateY(-20vh) rotate(0deg)}to{transform:translateY(120vh) rotate(360deg)}}
+
+/* Controls */ .controls{display:flex;gap:10px;align-items:center;margin-top:12px} .btn{background:white;border-radius:12px;padding:10px 14px;border:none;display:inline-flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,0.08);transition:transform .18s ease,box-shadow .18s} .btn:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(0,0,0,0.12)} .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.08);color:white} .icon{font-size:18px}
+
+/* Right column */ .aside{display:flex;flex-direction:column;gap:16px} .card-small{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));padding:16px;border-radius:12px} .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px} .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.12);cursor:pointer;transition:transform .25s ease} .gallery img:hover{transform:scale(1.04)}
+
+/* Modal */ .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:10;opacity:0;pointer-events:none;transition:opacity .25s} .modal.open{opacity:1;pointer-events:auto} .modal .sheet{background:white;width:90%;max-width:720px;padding:20px;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,0.3);position:relative} .sheet h3{margin:0;color:var(--accent)}
+
+/* Typing cursor */ .cursor{display:inline-block;background:var(--accent);width:10px;height:18px;margin-left:6px;border-radius:3px;vertical-align:bottom;animation:blink .9s steps(2,end) infinite} @keyframes blink{50%{opacity:0}}
+
+/* Confetti */ .confetti{position:absolute;inset:0;pointer-events:none;z-index:3}
+
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#3b22302a}
+
+/* small tweaks */ .muted{color:#5b4050;font-size:0.95rem} .heart-big{font-size:40px;transform:translateY(4px)} </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <div class="hearts" id="hearts"></div>
+    <header>
+      <div class="logo">💘</div>
+      <div>
+        <h1>Feliz 1 Mês</h1>
+        <div class="subtitle">Um presente digital feito com carinho — abra, leia e sinta 💖</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button class="btn" id="playBtn">▶︎ Tocar música</button>
+        <button class="btn" id="stopBtn">⏸ Parar</button>
+      </div>
+    </header><div class="grid">
+  <main class="panel">
+    <h2>Para você, meu amor</h2>
+    <div class="typing" id="typed"></div>
+
+    <div class="controls">
+      <button class="btn" id="openLetter">📜 Ler carta especial</button>
+      <button class="btn" id="surpriseBtn">✨ Surpresa</button>
+      <div style="margin-left:auto" class="muted">Passe o cursor nas fotos à direita</div>
+    </div>
+
+    <div style="margin-top:18px" class="card-small">
+      <strong>Frases que você pode usar:</strong>
+      <ul class="muted" style="margin:10px 0 0 18px;text-align:left">
+        <li>Você é meu sorriso favorito.</li>
+        <li>Ao seu lado aprendi o significado de paz.</li>
+        <li>Cada dia com você é um capítulo lindo que quero reler sempre.</li>
+        <li>Obrigado(a) por transformar pequenos momentos em lembranças eternas.</li>
+      </ul>
+    </div>
+  </main>
+
+  <aside class="aside">
+    <div class="card-small">
+      <strong>Galeria</strong>
+      <div class="gallery" id="gallery">
+        <img src="img/foto1.jpg.jpeg" alt="foto1" data-large="img/foto1.jpg.jpeg">
+        <img src="img/foto2.jpg.jpeg" alt="foto2" data-large="img/foto2.jpg.jpeg">
+        <img src="img/foto3.jpg.jpeg" alt="foto3" data-large="img/foto3.jpg.jpeg">
+        <img src="img/foto4.jpg.jpeg" alt="foto4" data-large="img/foto4.jpg.jpeg">
+      </div>
+    </div>
+
+    <div class="card-small">
+      <strong>Pequenas promessas</strong>
+      <p class="muted">Prometo te escutar com carinho, rir das suas piadas, segurar sua mão nos dias difíceis e celebrar cada vitória ao seu lado.</p>
+    </div>
+
+    <div class="card-small" style="text-align:center">
+      <div style="font-size:18px">Quero muito te ver sorrir <span class="heart-big">💗</span></div>
+      <div style="margin-top:8px" class="muted">Clique em uma foto para ampliar</div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="muted">Feito com amor • Feliz 1 mês</div>
+  <div class="muted">Dica: use em tela cheia (F11)</div>
+</footer>
+
+  </div>  <!-- Modal de carta -->  <div class="modal" id="modal">
+    <div class="sheet">
+      <h3>Carta do coração</h3>
+      <div id="letter" style="margin-top:12px;white-space:pre-wrap;color:#2b1b2b"></div>
+      <div style="margin-top:14px;text-align:right"><button class="btn" id="closeModal">Fechar</button></div>
+    </div>
+  </div>  <!-- áudio invisível -->  <audio id="bgm" loop>
+    <source src="audio/ytmp3free.cc_matheus-kauan-te-assumi-pro-brasil-na-praia-2-ao-vivo-youtubemp3free.org.mp3" type="audio/mpeg">
+  </audio><script>
+// ------- Textos emocionantes -------
+const typedText = [
+  "Hoje fazemos 1 mês — e parece que cada minuto te aproximou ainda mais do meu coração.",
+  "Você transformou meus dias, trouxe paz, risadas e aquele jeito único de me entender.",
+  "Quero que saiba que te admiro em cada detalhe: no sorriso, no cuidado, na paciência.",
+  "Este é só o começo. Prometo estar ao seu lado, hoje e nos próximos capítulos que vamos escrever juntos. ❤️"
+];
+
+const letterText = `Meu amor,\n\nHoje comemoramos nosso primeiro mês juntos e meu coração está cheio de gratidão. Em tão pouco tempo você se tornou o meu porto seguro, meu sorriso fácil e minha vontade de cuidar. Cada conversa, cada abraço, cada riso ficou guardado aqui dentro.\n\nPrometo te valorizar, te ouvir e aprender com você. Prometo pequenas surpresas, jornadas de filme, e até os silêncios confortáveis quando precisarmos. Obrigado(a) por me escolher — por ser tão você.\n\nQue este mês seja o primeiro de muitos. Eu amo você, de todo o meu jeito.\n\n— Com amor`;
+
+// ------- Typing effect (loop through sentences) -----
+const typedEl = document.getElementById('typed');
+let tIndex=0;
+let charIdx=0;
+let forward=true;
+let current='';
+const cursor = document.createElement('span'); cursor.className='cursor';
+function typeLoop(){
+  const full = typedText[tIndex];
+  if(charIdx <= full.length){
+    current = full.slice(0,charIdx);
+    typedEl.textContent = current;
+    if(!typedEl.contains(cursor)) typedEl.appendChild(cursor);
+    charIdx += 1;
+    setTimeout(typeLoop, 36 + Math.random()*40);
+  } else {
+    // pause then delete
+    setTimeout(()=>{ deleteLoop(); }, 900 + Math.random()*600);
+  }
+}
+function deleteLoop(){
+  if(charIdx > 0){
+    charIdx -= 1;
+    typedEl.textContent = typedText[tIndex].slice(0,charIdx);
+    if(!typedEl.contains(cursor)) typedEl.appendChild(cursor);
+    setTimeout(deleteLoop, 18 + Math.random()*30);
+  } else {
+    tIndex = (tIndex+1) % typedText.length;
+    setTimeout(typeLoop, 200);
+  }
+}
+typeLoop();
+
+// ------- Hearts falling -------
+const heartsWrap = document.getElementById('hearts');
+function makeHeart(){
+  const el = document.createElement('i');
+  el.textContent = Math.random()>.5? '💖':'💕';
+  el.style.left = (Math.random()*100) + 'vw';
+  el.style.fontSize = (12 + Math.random()*36) + 'px';
+  el.style.opacity = (0.5 + Math.random()*0.6);
+  el.style.animationDuration = (4 + Math.random()*6) + 's';
+  el.style.transform = `translateY(-20vh) rotate(${Math.random()*360}deg)`;
+  heartsWrap.appendChild(el);
+  setTimeout(()=> el.remove(), 11000);
+}
+setInterval(makeHeart, 220);
+
+// ------- Gallery modal -------
+const gallery = document.getElementById('gallery');
+gallery.addEventListener('click', (e)=>{
+  if(e.target.tagName === 'IMG'){
+    openImage(e.target.dataset.large || e.target.src);
+  }
+});
+function openImage(src){
+  const modal = document.getElementById('modal');
+  const letter = document.getElementById('letter');
+  // show a big image in the modal temporarily
+  modal.classList.add('open');
+  letter.innerHTML = `<div style="text-align:center"><img src="${src}" style="max-width:100%;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.2)"></div>`;
+}
+
+// ------- Letter modal -------
+const openLetterBtn = document.getElementById('openLetter');
+const modal = document.getElementById('modal');
+const closeModal = document.getElementById('closeModal');
+openLetterBtn.addEventListener('click', ()=>{
+  modal.classList.add('open');
+  document.getElementById('letter').textContent = '';
+  // typing the full letter in modal
+  let i=0; function write(){
+    if(i <= letterText.length){
+      document.getElementById('letter').textContent = letterText.slice(0,i);
+      i++; setTimeout(write, 18 + Math.random()*20);
+    }
+  } write();
+});
+closeModal.addEventListener('click', ()=>{ modal.classList.remove('open'); });
+
+// ------- Surprise button: confetti + message -------
+const surpriseBtn = document.getElementById('surpriseBtn');
+surpriseBtn.addEventListener('click', ()=>{
+  // simple confetti using DOM
+  for(let i=0;i<60;i++){
+    const p=document.createElement('div');
+    p.style.position='fixed';p.style.left=(10+Math.random()*80)+'%';
+    p.style.top=(10+Math.random()*70)+'%';p.style.width='10px';p.style.height='14px';
+    p.style.background = ['#ff4b6e','#ffd166','#8bd3c7','#ff9aa2'][Math.floor(Math.random()*4)];
+    p.style.transform = `rotate(${Math.random()*360}deg)`; p.style.borderRadius='2px';
+    p.style.zIndex=9999; p.style.opacity=0.95; p.style.transition='all 1.8s ease-out';
+    document.body.appendChild(p);
+    setTimeout(()=>{ p.style.transform='translateY(220px) rotate(720deg)'; p.style.opacity=0; }, 40 + Math.random()*40);
+    setTimeout(()=> p.remove(), 2200);
+  }
+  // small floating modal
+  modal.classList.add('open');
+  document.getElementById('letter').innerHTML = '<div style="text-align:center;padding:18px"><h3 style="color:var(--accent)">Surpresa!</h3><p style="color:#2b1b2b">Você é a melhor parte dos meus dias. Obrigado(a) por cada sorriso. ✨</p></div>';
+});
+
+// ------- Music controls -------
+const bgm = document.getElementById('bgm');
+const playBtn = document.getElementById('playBtn');
+const stopBtn = document.getElementById('stopBtn');
+playBtn.addEventListener('click', ()=>{ bgm.play(); playBtn.textContent='🔊 Tocando'; });
+stopBtn.addEventListener('click', ()=>{ bgm.pause(); bgm.currentTime=0; playBtn.textContent='▶︎ Tocar música'; });
+
+// Autoplay policies: try to play on first interaction if user hasn't clicked
+window.addEventListener('click', ()=>{ if(bgm.paused) bgm.play().catch(()=>{}); }, {once:true});
+
+// Accessibility: close modal on esc
+window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') modal.classList.remove('open'); });
+
+</script></body>
+</html>
